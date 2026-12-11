@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.controller;
 
+import com.demo.TheFitClub.dto.RegisterTrainerRequest;
 import com.demo.TheFitClub.model.Certificate;
 import com.demo.TheFitClub.model.Trainer;
 import com.demo.TheFitClub.model.User;
@@ -67,8 +68,8 @@ public class TrainerController {
 
 	// TRAINER REGISTRATION
 	@PostMapping("/addTrainer")
-	public ResponseEntity<String> createTrainer(@Valid @RequestBody Trainer t) {
-		trainerservice.addTrainer(t);
+	public ResponseEntity<String> createTrainer(@Valid @RequestBody RegisterTrainerRequest req) {
+		trainerservice.register(req);
 		return ResponseEntity.ok("Added Successfully");
 
 	}

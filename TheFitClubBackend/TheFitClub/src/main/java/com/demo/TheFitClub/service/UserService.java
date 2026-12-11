@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.service;
 
+import com.demo.TheFitClub.dto.RegisterUserRequest;
 import com.demo.TheFitClub.model.User;
 
 import java.util.List;
@@ -11,7 +12,7 @@ public interface UserService {
 
 	Optional<User> getById(int login_id);
 
-	void addUser(User u);
+	void register(RegisterUserRequest req);
 
 	void updateTrainerId(int user_id, int trainer_id);
 	

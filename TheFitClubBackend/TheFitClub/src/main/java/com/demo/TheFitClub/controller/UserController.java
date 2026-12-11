@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.controller;
 
+import com.demo.TheFitClub.dto.RegisterUserRequest;
 import com.demo.TheFitClub.model.Measurement;
 import com.demo.TheFitClub.model.User;
 import com.demo.TheFitClub.service.MeasurementService;
@@ -52,8 +53,8 @@ public class UserController {
 
 	// USER REGISTRATION
 	@PostMapping("/addUser")
-	public ResponseEntity<?> createUser(@Valid @RequestBody User u) {
-		userservice.addUser(u);
+	public ResponseEntity<?> createUser(@Valid @RequestBody RegisterUserRequest req) {
+		userservice.register(req);
 		return ResponseEntity.ok("Added Successfully");
 	}
 

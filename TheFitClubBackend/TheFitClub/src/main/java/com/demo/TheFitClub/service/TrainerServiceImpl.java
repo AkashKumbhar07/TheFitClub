@@ -1,5 +1,7 @@
 package com.demo.TheFitClub.service;
 
+import com.demo.TheFitClub.dto.RegisterTrainerRequest;
+import com.demo.TheFitClub.model.Login;
 import com.demo.TheFitClub.model.Trainer;
 import com.demo.TheFitClub.repository.LoginRepository;
 import com.demo.TheFitClub.repository.TrainerRepository;
@@ -38,17 +40,24 @@ public class TrainerServiceImpl implements TrainerService{
 	}
 
 	@Override
-	public void addTrainer(Trainer t) {
-		if (t.getLogin() == null || t.getLogin().getPassword() == null) {
-			throw new IllegalArgumentException("Login details are required");
-		}
-		if (loginrepository.existsByUserName(t.getLogin().getUserName())) {
+	public void register(RegisterTrainerRequest req) {
+		if (loginrepository.existsByUserName(req.login().userName())) {
 			throw new DataIntegrityViolationException("Username already taken");
 		}
-		t.getLogin().setPassword(passwordEncoder.encode(t.getLogin().getPassword()));
-		t.getLogin().setRole("trainer");
+		Trainer t = new Trainer();
+		t.setName(req.name());
+		t.setGender(req.gender());
+		t.setEmail(req.email());
+		t.setDOB(req.dob());
+		t.setPhoneNo(req.phoneNo());
+		t.setCity(req.city());
+		t.setCountry(req.country());
+		t.setSpecialization(req.specialization());
+		t.setExperience(req.experience());
+		t.setBio(req.bio());
+		t.setIsActive(0); // pending admin approval
+		t.setLogin(new Login(0, req.login().userName(), passwordEncoder.encode(req.login().password()), "trainer"));
 		trainerrepository.save(t);
-		
 	}
 
 	@Override

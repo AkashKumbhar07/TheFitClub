@@ -1,5 +1,7 @@
 package com.demo.TheFitClub.service;
 
+import com.demo.TheFitClub.dto.RegisterUserRequest;
+import com.demo.TheFitClub.model.Login;
 import com.demo.TheFitClub.model.User;
 import com.demo.TheFitClub.repository.LoginRepository;
 import com.demo.TheFitClub.repository.UserRepository;
@@ -39,17 +41,23 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
-	public void addUser(User u) {
-		if (u.getLogin() == null || u.getLogin().getPassword() == null) {
-			throw new IllegalArgumentException("Login details are required");
-		}
-		if (loginrepository.existsByUserName(u.getLogin().getUserName())) {
+	public void register(RegisterUserRequest req) {
+		if (loginrepository.existsByUserName(req.login().userName())) {
 			throw new DataIntegrityViolationException("Username already taken");
 		}
-		u.getLogin().setPassword(passwordEncoder.encode(u.getLogin().getPassword()));
-		u.getLogin().setRole("user");
+		User u = new User();
+		u.setName(req.name());
+		u.setGender(req.gender());
+		u.setEmail(req.email());
+		u.setDOB(req.dob());
+		u.setPhoneNo(req.phoneNo());
+		u.setCity(req.city());
+		u.setCountry(req.country());
+		u.setWeight(req.weight());
+		u.setFitnessGoal(req.fitnessGoal());
+		u.setDietPreference(req.dietPreference());
+		u.setLogin(new Login(0, req.login().userName(), passwordEncoder.encode(req.login().password()), "user"));
 		userrepository.save(u);
-		
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.service;
 
+import com.demo.TheFitClub.dto.RegisterTrainerRequest;
 import com.demo.TheFitClub.model.Trainer;
 
 import java.util.List;
@@ -11,7 +12,7 @@ public interface TrainerService {
 
 	Optional<Trainer> getById(int trainer_id);
 
-	void addTrainer(Trainer t);
+	void register(RegisterTrainerRequest req);
 
 	Trainer savetr(Trainer tr);
 
