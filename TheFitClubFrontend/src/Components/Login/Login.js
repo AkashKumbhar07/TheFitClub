@@ -19,9 +19,10 @@ function Login() {
    
 
   const handleLogin = () => {
-  axios.get(`/login/${userName}/${password}`)
+  axios.post('/login', { userName, password })
     .then(response => {
       setUser(response.data);
+      sessionStorage.setItem('token', response.data.token);
       if (response.data.role === 'user') {
         sessionStorage.setItem('user', JSON.stringify(response.data.login_id));
         Navigate('/');

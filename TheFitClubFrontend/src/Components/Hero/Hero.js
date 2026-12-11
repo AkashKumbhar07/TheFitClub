@@ -16,6 +16,7 @@ const Hero = () => {
   const logoutHandler=()=>{
     sessionStorage.removeItem('user');
     sessionStorage.removeItem('userid')
+    sessionStorage.removeItem('token')
     Navigate('/login')
   }
 

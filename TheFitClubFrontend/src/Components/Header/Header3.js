@@ -9,6 +9,7 @@ const Header = () => {
   const loutHandler = () =>{
     sessionStorage.removeItem('admin');
     sessionStorage.removeItem('trainer');
+    sessionStorage.removeItem('token');
   }
   return (
     <div className='header'>

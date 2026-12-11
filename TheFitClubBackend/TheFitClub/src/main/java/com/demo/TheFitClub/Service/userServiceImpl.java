@@ -6,6 +6,7 @@ import java.util.Optional;
 import jakarta.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demo.TheFitClub.Repository.userRepository;
@@ -16,6 +17,9 @@ public class userServiceImpl implements userService {
 		
 	@Autowired
 	private userRepository userrepository;
+
+	@Autowired
+	private PasswordEncoder passwordEncoder;
 
 	@Override
 	public List<users> findAll() {
@@ -31,6 +35,11 @@ public class userServiceImpl implements userService {
 
 	@Override
 	public void addUser(users u) {
+		if (u.getLogin() == null || u.getLogin().getPassword() == null) {
+			throw new IllegalArgumentException("Login details are required");
+		}
+		u.getLogin().setPassword(passwordEncoder.encode(u.getLogin().getPassword()));
+		u.getLogin().setRole("user");
 		userrepository.save(u);
 		
 	}

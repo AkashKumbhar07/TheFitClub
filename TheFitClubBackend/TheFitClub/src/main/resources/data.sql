@@ -1,9 +1,5 @@
 -- Seed data for local development. Idempotent: safe to run on every startup.
--- NOTE: passwords are plaintext until the security phase introduces hashing.
-INSERT INTO login (user_name, password, role)
-SELECT 'admin', 'admin123', 'admin' FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM login WHERE user_name = 'admin');
-
+-- The admin account is created at startup from ADMIN_USERNAME / ADMIN_PASSWORD.
 INSERT IGNORE INTO exercises (exercise_name, exercise_id, muscle_group, level, push_pull) VALUES
  ('Push Up', 1, 'Chest', 'Beginner', 'Push'),
  ('Bench Press', 2, 'Chest', 'Intermediate', 'Push'),

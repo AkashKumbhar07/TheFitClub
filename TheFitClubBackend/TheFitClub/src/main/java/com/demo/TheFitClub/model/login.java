@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 @Entity
 public class login {
 	
@@ -12,6 +14,7 @@ public class login {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int login_id;
 	private String userName;
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	private String password;
 	private String role;
 	public login() {

@@ -8,6 +8,24 @@ import axios from 'axios';
 
 axios.defaults.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:8080';
 
+axios.interceptors.request.use((config) => {
+  const token = sessionStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+axios.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const isLoginCall = error.config && error.config.url === '/login';
+    if (error.response && error.response.status === 401 && !isLoginCall) {
+      sessionStorage.clear();
+      window.location.assign('/login');
+    }
+    return Promise.reject(error);
+  }
+);
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
 
