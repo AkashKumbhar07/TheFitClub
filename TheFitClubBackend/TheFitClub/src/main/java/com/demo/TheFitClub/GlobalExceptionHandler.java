@@ -33,6 +33,11 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.badRequest().body(body(HttpStatus.BAD_REQUEST, "Invalid request"));
 	}
 
+	@ExceptionHandler(ResourceNotFoundException.class)
+	public ResponseEntity<Map<String, Object>> notFound(ResourceNotFoundException e) {
+		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body(HttpStatus.NOT_FOUND, e.getMessage()));
+	}
+
 	@ExceptionHandler(DataIntegrityViolationException.class)
 	public ResponseEntity<Map<String, Object>> conflict(DataIntegrityViolationException e) {
 		return ResponseEntity.status(HttpStatus.CONFLICT)

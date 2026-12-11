@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.controller;
 
+import com.demo.TheFitClub.ResourceNotFoundException;
 import com.demo.TheFitClub.dto.RegisterTrainerRequest;
 import com.demo.TheFitClub.model.Certificate;
 import com.demo.TheFitClub.model.Trainer;
@@ -15,7 +16,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -56,14 +56,9 @@ public class TrainerController {
 	// USERS DETAILS BY ID
 	@PreAuthorize("@guard.isSelfLogin(#trainer_id)")
 	@GetMapping("/getTrainer/{trainer_id}")
-	public ResponseEntity<Optional<Trainer>> getTrainer(@PathVariable int trainer_id) {
-		Optional<Trainer> t = trainerservice.getById(trainer_id);
-		if (t != null)
-			// return successful return
-			return ResponseEntity.ok(t);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public Trainer getTrainer(@PathVariable int trainer_id) {
+		return trainerservice.getById(trainer_id)
+				.orElseThrow(() -> new ResourceNotFoundException("Trainer not found"));
 	}
 
 	// TRAINER REGISTRATION
@@ -119,19 +114,9 @@ public class TrainerController {
 	// GET USERS BY TRAINER .... ADMIN CAN FETCH USERS BY TRAINER
 	@PreAuthorize("@guard.isSelfTrainer(#trainer_id)")
 	@GetMapping("/getUsersByTrainer/{trainer_id}")
-	public ResponseEntity<Optional<List<User>>> getUsersByTrainer(@PathVariable int trainer_id) {
-		Optional<List<User>> w = java.util.Optional.empty();
-		try {
-			w = userservice.getUserByTrainer(trainer_id);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		if (w != null)
-			// return successful return
-			return ResponseEntity.ok(w);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public Optional<List<User>> getUsersByTrainer(@PathVariable int trainer_id) {
+		// NOTE: an empty result is sent as JSON null; the UI relies on this.
+		return userservice.getUserByTrainer(trainer_id);
 	}
 
 	// METHOD TO ADD THE CERTIFICATE FOR TRAINER

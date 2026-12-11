@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.controller;
 
+import com.demo.TheFitClub.ResourceNotFoundException;
 import com.demo.TheFitClub.dto.RegisterUserRequest;
 import com.demo.TheFitClub.model.Measurement;
 import com.demo.TheFitClub.model.User;
@@ -12,7 +13,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -41,14 +41,9 @@ public class UserController {
 	// USERS DETAILS BY ID
 	@PreAuthorize("@guard.isSelfLogin(#login_id)")
 	@GetMapping("/getUser/{login_id}")
-	public ResponseEntity<Optional<User>> getUser(@PathVariable int login_id) {
-		Optional<User> u = userservice.getById(login_id);
-		if (u != null)
-			// return successful return
-			return ResponseEntity.ok(u);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public User getUser(@PathVariable int login_id) {
+		return userservice.getById(login_id)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found"));
 	}
 
 	// USER REGISTRATION
@@ -73,19 +68,9 @@ public class UserController {
 	// TRAINER WILL GET USERS MESUREMENTS FOR ASSESSMENT.
 	@PreAuthorize("@guard.canViewUser(#user_id)")
 	@GetMapping("/getUserMeasurements/{user_id}")
-	public ResponseEntity<Optional<List<Measurement>>> getUserMeasurements(@PathVariable int user_id) {
-		Optional<List<Measurement>> m = java.util.Optional.empty();
-		try {
-			m = measurementservice.getById(user_id);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		if (m != null)
-			// return successful return
-			return ResponseEntity.ok(m);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public Optional<List<Measurement>> getUserMeasurements(@PathVariable int user_id) {
+		// NOTE: an empty result is sent as JSON null; the UI relies on this.
+		return measurementservice.getById(user_id);
 	}
 
 	// USER WILL UPDATE HIS MEASUREMENTS

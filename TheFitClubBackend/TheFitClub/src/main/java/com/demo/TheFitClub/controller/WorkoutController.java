@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.controller;
 
+import com.demo.TheFitClub.ResourceNotFoundException;
 import com.demo.TheFitClub.model.Exercise;
 import com.demo.TheFitClub.model.Workout;
 import com.demo.TheFitClub.service.ExerciseService;
@@ -11,7 +12,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -42,54 +42,24 @@ public class WorkoutController {
 
 	// TRAINER CAN FETCH EXERCISE BY ID
 	@GetMapping("/exercises/{exercise_name}")
-	public ResponseEntity<Optional<Exercise>> getExercise(@PathVariable String exercise_name) {
-		Optional<Exercise> w = java.util.Optional.empty();
-		try {
-			w = exercisesservice.getById(exercise_name);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		if (w != null)
-			// return successful return
-			return ResponseEntity.ok(w);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public Exercise getExercise(@PathVariable String exercise_name) {
+		return exercisesservice.getById(exercise_name)
+				.orElseThrow(() -> new ResourceNotFoundException("Exercise not found"));
 	}
 
 	@PreAuthorize("@guard.canViewUser(#user_id)")
 	@GetMapping("/getWorkoutById/{user_id}")
-	public ResponseEntity<Optional<List<Workout>>> getWorkoutById(@PathVariable int user_id) {
-		Optional<List<Workout>> w = java.util.Optional.empty();
-		try {
-			w = workoutservice.getWorkoutById(user_id);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		if (w != null)
-			// return successful return
-			return ResponseEntity.ok(w);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public Optional<List<Workout>> getWorkoutById(@PathVariable int user_id) {
+		// NOTE: an empty result is sent as JSON null; the UI relies on this.
+		return workoutservice.getWorkoutById(user_id);
 	}
 
 	// GET WORKOUT BY WORKOUT ID
 	@PreAuthorize("@guard.isTrainerOfWorkout(#workout_id)")
 	@GetMapping("/getWorkoutByWid/{workout_id}")
-	public ResponseEntity<Optional<List<Workout>>> getWorkoutByWid(@PathVariable int workout_id) {
-		Optional<List<Workout>> w = java.util.Optional.empty();
-		try {
-			w = workoutservice.getWorkoutByWid(workout_id);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		if (w != null)
-			// return successful return
-			return ResponseEntity.ok(w);
-		else
-			// returns the message that the data not found
-			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+	public Optional<List<Workout>> getWorkoutByWid(@PathVariable int workout_id) {
+		// NOTE: an empty result is sent as JSON null; the UI relies on this.
+		return workoutservice.getWorkoutByWid(workout_id);
 	}
 
 	// TRAINER CAN ADD WORKOUT TO PERTICULAR USER
