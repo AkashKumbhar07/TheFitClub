@@ -65,6 +65,17 @@ npm install
 npm start
 ```
 
+### Database migrations
+
+The schema is managed by Flyway (`TheFitClubBackend/TheFitClub/src/main/resources/db/migration`). Migrations run automatically on startup, and Hibernate only validates the result. To change the schema, add a new `V<n>__description.sql` file; never edit one that has been released. An existing database created before Flyway is baselined at V1 automatically.
+
+### Tests
+
+```bash
+cd TheFitClubBackend/TheFitClub
+./mvnw test        # integration tests use an in-memory H2 database, no MySQL needed
+```
+
 ### Configuration
 
 | Variable | Used by | Default |
@@ -76,7 +87,7 @@ npm start
 | `JWT_EXPIRATION_MINUTES` | backend | `480` |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | backend | `admin` / unset (admin is created only when a password is set) |
 | `CORS_ALLOWED_ORIGINS` | backend | `http://localhost:3000` (comma-separated) |
-| `DDL_AUTO` | backend | `update` |
+| `DDL_AUTO` | backend | `validate` (the schema is managed by Flyway) |
 | `SQL_INIT_MODE` | backend | `always` (loads `data.sql` seed data; set `never` to skip) |
 | `REACT_APP_API_URL` | frontend | `http://localhost:8080` |
 

@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import java.util.Arrays;
 
@@ -15,6 +16,7 @@ public class Certificate {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int certificate_id;
 	private String name;
+	@Lob
 	private byte[] certificate_img;
 
 	private int trainer_id;

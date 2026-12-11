@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -21,6 +22,7 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int user_id;
 	private String name;
+	@Lob
 	private byte[] profile_pic;
 	private LocalDate DOB;
 	private String gender;
