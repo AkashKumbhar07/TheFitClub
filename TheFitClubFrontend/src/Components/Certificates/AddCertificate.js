@@ -19,7 +19,7 @@ const AddCertificate =()=>{
         formData.append('certificate_img', certificateImage);
         formData.append('trainer_id', tr_id);
 
-        axios.post(`http://localhost:8080/trainer/certificate`, formData, {
+        axios.post(`/trainer/certificate`, formData, {
             headers: {
                 'Content-Type': 'multipart/form-data',
             },

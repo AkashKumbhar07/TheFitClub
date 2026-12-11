@@ -18,7 +18,7 @@ const TrainerDashboard = () => {
   const fetchClients = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:8080/trainer/getUsersByTrainer/${trainerProfile.trainer_id}`
+        `/trainer/getUsersByTrainer/${trainerProfile.trainer_id}`
       );
       setClients(response.data);
     } catch (error) {
@@ -29,7 +29,7 @@ const TrainerDashboard = () => {
   const fetchTrainerProfile = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:8080/trainer/getTrainer/${trlogin_id}`
+        `/trainer/getTrainer/${trlogin_id}`
       );
       setTrainerProfile(response.data);
       sessionStorage.setItem('trainer_id',JSON.stringify(response.data.trainer_id))
@@ -40,7 +40,7 @@ const TrainerDashboard = () => {
 
   const fetchCertificate = async() => {
     try{
-      const response = await axios.get(`http://localhost:8080/trainer/certificates/${tr_id}`);
+      const response = await axios.get(`/trainer/certificates/${tr_id}`);
       console.log(response.data);
       var arr =([response.data]);
       setCertificate(arr[0]);
@@ -86,7 +86,7 @@ const TrainerDashboard = () => {
 
     try {
       const response = await axios.get(
-        `http://localhost:8080/users/getUserMeasurements/${userId}`
+        `/users/getUserMeasurements/${userId}`
       );
       var arr=([response.data])
       console.log(arr)

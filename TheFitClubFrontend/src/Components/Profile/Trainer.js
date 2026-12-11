@@ -21,7 +21,7 @@ const TrainersList = () => {
   const fetchTrainers = async () => {
     try {
       setIsLoading(true);
-      const response = await axios.get('http://localhost:8080/trainer/getTrainersActive');
+      const response = await axios.get('/trainer/getTrainersActive');
       setTrainers(response.data);
       setOriginalTrainers(response.data);
       setIsLoading(false);

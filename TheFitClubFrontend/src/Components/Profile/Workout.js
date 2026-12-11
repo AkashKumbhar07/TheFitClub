@@ -14,7 +14,7 @@ const Workout = () => {
   sessionStorage.setItem('wuid',userId);
   const fetchExerciseData = async () => {
     try {
-      const response = await axios.get(`http://localhost:8080/workout/getWorkoutById/${userId}`);
+      const response = await axios.get(`/workout/getWorkoutById/${userId}`);
       setExerciseData(response.data);
       
     } catch (error) {
@@ -26,7 +26,7 @@ const Workout = () => {
 
   const handleDeleteClick = async (itemId) => {
     try {
-      const response = await axios.delete(`http://localhost:8080/workout/deleteWorkout/${itemId}`);
+      const response = await axios.delete(`/workout/deleteWorkout/${itemId}`);
       setWorkout(response.data);
       fetchExerciseData();
     } catch (error) {

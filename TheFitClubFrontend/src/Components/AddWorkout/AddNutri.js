@@ -12,7 +12,7 @@ function AddNutri() {
   
     const handleSearch = async () => {
       try {
-        const response = await axios.get(`http://localhost:8080/diet/dietSearch/${searchQuery}`);
+        const response = await axios.get(`/diet/dietSearch/${searchQuery}`);
         setSearchResults(response.data);
       } catch (error) {
         console.error(error);
@@ -39,7 +39,7 @@ function AddNutri() {
         }
         try {
             console.log(data)
-          await axios.post(`http://localhost:8080/diet/addDiet/${user}`, data);
+          await axios.post(`/diet/addDiet/${user}`, data);
           console.log('Updated result posted successfully');
           alert("Added Successfully!!!")
         } catch (error) {

@@ -16,7 +16,7 @@ const AdminDashboard = () => {
   // }, []);
 
       useEffect(() => {
-        axios.get('http://localhost:8080/trainer/getTrainers')
+        axios.get('/trainer/getTrainers')
             .then((response) => {
                 setRegistrationRequests(response.data.filter((trainer) => !(trainer.isActive ===1)));
             })
@@ -26,7 +26,7 @@ const AdminDashboard = () => {
     }, []);
 
     const handleAcceptRequest = (trainer_id) => {
-      axios.put(`http://localhost:8080/trainer/accept/${trainer_id}`)
+      axios.put(`/trainer/accept/${trainer_id}`)
           .then((response) => {
               // Handle the response as needed
               // You can update the UI or show a notification
@@ -39,7 +39,7 @@ const AdminDashboard = () => {
      };
 
      const handleRejectRequest = (trainer_id) => {
-      axios.delete(`http://localhost:8080/trainer/reject/${trainer_id}`)
+      axios.delete(`/trainer/reject/${trainer_id}`)
           .then(() => {
               // Handle the response as needed
               // You can update the UI or show a notification
@@ -53,7 +53,7 @@ const AdminDashboard = () => {
 
   const fetchClients = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/users/getUsers');
+      const response = await axios.get('/users/getUsers');
       setClients(response.data);
     } catch (error) {
       console.error('Error fetching clients:', error);
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
 
   const fetchTrainers = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/trainer/getTrainersActive');
+      const response = await axios.get('/trainer/getTrainersActive');
       setTrainers(response.data);
     } catch (error) {
       console.error('Error fetching trainers:', error);

@@ -35,7 +35,7 @@ const UserProfile = () => {
 
   const fetchUserProfile = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/users/getUser/'+loginid);
+      const response = await axios.get('/users/getUser/'+loginid);
       console.log(loginid)
       setUserProfile(response.data);
       sessionStorage.setItem('userid',JSON.stringify(response.data.user_id))
@@ -46,7 +46,7 @@ const UserProfile = () => {
 
   const fetchDietData = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/diet/getDiet/' + uid);
+      const response = await axios.get('/diet/getDiet/' + uid);
       setDietData(response.data);
     } catch (error) {
       console.error('Error fetching diet data:', error);
@@ -55,7 +55,7 @@ const UserProfile = () => {
 
   const fetchExerciseData = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/workout/getWorkoutById/' + uid);
+      const response = await axios.get('/workout/getWorkoutById/' + uid);
       setExerciseData(response.data);
     } catch (error) {
       console.error('Error fetching exercise data:', error);
@@ -64,7 +64,7 @@ const UserProfile = () => {
 
   const fetchMeasurementData = async () => {
     try {
-      const response = await axios.get('http://localhost:8080/users/getUserMeasurements/' + uid);
+      const response = await axios.get('/users/getUserMeasurements/' + uid);
       // var arr =([response.data]); 
       console.log(response.data)
       setMeasurementData(response.data); // Access the 'measurements' property
@@ -86,7 +86,7 @@ const UserProfile = () => {
         user_id: uid
       };
       // Send the updated measurement data to the backend
-      await axios.put(`http://localhost:8080/users/updateMeasurement/${uid}`, updatedMeasurement);
+      await axios.put(`/users/updateMeasurement/${uid}`, updatedMeasurement);
 
       console.log(updatedMeasurement);
       setShowUpdateForm(true);

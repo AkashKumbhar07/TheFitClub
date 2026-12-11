@@ -61,7 +61,7 @@ function TrainerRegistration() {
         }
       };
       
-      axios.post(`http://localhost:8080/trainer/addTrainer`,data)
+      axios.post(`/trainer/addTrainer`,data)
         .then((Response) => {
           alert('Registered Successfully');
           navigate('/login');

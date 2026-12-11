@@ -20,7 +20,7 @@ const UpdateWorkout = () => {
 
   const fetchWorkoutData = async () => {
     try {
-      const response = await axios.get(`http://localhost:8080/workout/getWorkoutByWid/${workoutId}`);
+      const response = await axios.get(`/workout/getWorkoutByWid/${workoutId}`);
       console.log(response.data)
       if (response && response.data) {
         const workout = response.data[0];
@@ -45,7 +45,7 @@ const UpdateWorkout = () => {
         phase: phase,
       };
 
-      await axios.put(`http://localhost:8080/workout/updateWorkout/${workoutId}`, updatedWorkoutData);
+      await axios.put(`/workout/updateWorkout/${workoutId}`, updatedWorkoutData);
       const workuid=sessionStorage.getItem('wuid')
       navigate(`/workout/${workuid}`)
       

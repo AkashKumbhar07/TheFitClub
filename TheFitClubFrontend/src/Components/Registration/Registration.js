@@ -58,7 +58,7 @@ const Registration = () => {
         }
       };
       
-      axios.post(`http://localhost:8080/users/addUser`,data)
+      axios.post(`/users/addUser`,data)
         .then((Response) => {
           alert('Registered Successfully');
           navigate('/login');

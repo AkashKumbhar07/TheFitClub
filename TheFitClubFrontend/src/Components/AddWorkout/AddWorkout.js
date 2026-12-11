@@ -24,7 +24,7 @@ const AddWorkout = () => {
         user_id:user
       };
 
-      await axios.post(`http://localhost:8080/workout/addWorkout`, workoutData);
+      await axios.post(`/workout/addWorkout`, workoutData);
       console.log(workoutData)
       Navigate(`/workout/${user}`);
     } catch (error) {

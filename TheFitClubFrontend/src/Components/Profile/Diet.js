@@ -14,7 +14,7 @@ const Diet = () => {
   sessionStorage.setItem('wuid',userId);
   const fetchdietData = async () => {
     try {
-      const response = await axios.get(`http://localhost:8080/diet/getDiet/${userId}`);
+      const response = await axios.get(`/diet/getDiet/${userId}`);
       console.log(response.data)
       setdietData(response.data);
       
@@ -27,7 +27,7 @@ const Diet = () => {
 
   const handleDeleteClick = async (itemId) => {
     try {
-      const response = await axios.delete(`http://localhost:8080/diet/deleteDiet/${itemId}`);
+      const response = await axios.delete(`/diet/deleteDiet/${itemId}`);
       setnutrition(response.data);
       fetchdietData();
     } catch (error) {

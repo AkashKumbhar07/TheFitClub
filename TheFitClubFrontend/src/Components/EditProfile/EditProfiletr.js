@@ -25,7 +25,7 @@ const UpdateProfile = ({ trainerId }) => {
     formData.append('profile_pic', profilePic);
 
     try {
-      await axios.put(`http://localhost:8080/trainer/updateProfile/${tr_id}`, formData, {
+      await axios.put(`/trainer/updateProfile/${tr_id}`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

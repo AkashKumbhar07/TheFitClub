@@ -15,7 +15,7 @@ const SubscriptionPlans = ({ trainerId, name }) => {
   const handleSubscribe = async() => {
     if (selectedPlan) {
       setRedirectToPayment(true);
-      const response = await axios.put(`http://localhost:8080/users/updateUser/${userid}/${trainerId}`);
+      const response = await axios.put(`/users/updateUser/${userid}/${trainerId}`);
 
     } else {
       alert('Please select a subscription plan.');

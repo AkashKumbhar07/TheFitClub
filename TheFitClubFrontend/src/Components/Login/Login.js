@@ -19,7 +19,7 @@ function Login() {
    
 
   const handleLogin = () => {
-  axios.get(`http://localhost:8080/login/${userName}/${password}`)
+  axios.get(`/login/${userName}/${password}`)
     .then(response => {
       setUser(response.data);
       if (response.data.role === 'user') {

@@ -34,13 +34,47 @@ TheFitClub boasts a wide range of features to make your fitness journey a breeze
 
 ## Getting Started
 
-To get started with TheFitClub, follow these simple steps:
+TheFitClub is a React frontend (`TheFitClubFrontend`) and a Spring Boot + MySQL backend (`TheFitClubBackend/TheFitClub`).
 
-1. Sign up for an account on our website.
-2. Choose your fitness trainer based on your preferences and goals.
-3. Start tracking your nutrition and workout progress.
-4. Receive personalized diet plans and workout routines.
-5. Begin your fitness journey and watch your progress unfold!
+### Option A: Docker (recommended)
+
+Prerequisite: Docker Desktop.
+
+```bash
+cp .env.example .env        # then edit DB_PASSWORD
+docker compose up --build
+```
+
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:8080
+- Seeded admin login: `admin` / `admin123` (development only)
+
+### Option B: Run locally
+
+Prerequisites: JDK 17, MySQL 8, Node 18+.
+
+```bash
+# Backend (reads DB_URL, DB_USERNAME, DB_PASSWORD; defaults to local MySQL as root)
+cd TheFitClubBackend/TheFitClub
+DB_PASSWORD=your-password ./mvnw spring-boot:run
+
+# Frontend
+cd TheFitClubFrontend
+cp .env.example .env        # REACT_APP_API_URL, defaults to http://localhost:8080
+npm install
+npm start
+```
+
+### Configuration
+
+| Variable | Used by | Default |
+| --- | --- | --- |
+| `DB_URL` | backend | `jdbc:mysql://localhost:3306/FitClub?...` (database is created if missing) |
+| `DB_USERNAME` | backend | `root` |
+| `DB_PASSWORD` | backend | empty |
+| `DDL_AUTO` | backend | `update` |
+| `SQL_INIT_MODE` | backend | `always` (loads `data.sql` seed data; set `never` to skip) |
+| `REACT_APP_API_URL` | frontend | `http://localhost:8080` |
 
 ---
 
