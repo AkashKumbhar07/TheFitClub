@@ -1,13 +1,13 @@
 package com.demo.TheFitClub.security;
 
+import com.demo.TheFitClub.repository.DietRepository;
+import com.demo.TheFitClub.repository.TrainerRepository;
+import com.demo.TheFitClub.repository.UserRepository;
+import com.demo.TheFitClub.repository.WorkoutRepository;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
-
-import com.demo.TheFitClub.Repository.dietRepository;
-import com.demo.TheFitClub.Repository.trainerRepository;
-import com.demo.TheFitClub.Repository.userRepository;
-import com.demo.TheFitClub.Repository.workoutRepository;
 
 /**
  * Object-level access rules used from @PreAuthorize("@guard.xxx(...)").
@@ -17,13 +17,13 @@ import com.demo.TheFitClub.Repository.workoutRepository;
 @Component("guard")
 public class AccessGuard {
 
-	private final userRepository users;
-	private final trainerRepository trainers;
-	private final workoutRepository workouts;
-	private final dietRepository diets;
+	private final UserRepository users;
+	private final TrainerRepository trainers;
+	private final WorkoutRepository workouts;
+	private final DietRepository diets;
 
-	public AccessGuard(userRepository users, trainerRepository trainers, workoutRepository workouts,
-			dietRepository diets) {
+	public AccessGuard(UserRepository users, TrainerRepository trainers, WorkoutRepository workouts,
+			DietRepository diets) {
 		this.users = users;
 		this.trainers = trainers;
 		this.workouts = workouts;
