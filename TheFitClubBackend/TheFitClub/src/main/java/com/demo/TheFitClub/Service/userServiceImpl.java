@@ -6,10 +6,12 @@ import java.util.Optional;
 import jakarta.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demo.TheFitClub.Repository.userRepository;
+import com.demo.TheFitClub.Repository.loginRepository;
 import com.demo.TheFitClub.model.users;
 
 @Service
@@ -20,6 +22,9 @@ public class userServiceImpl implements userService {
 
 	@Autowired
 	private PasswordEncoder passwordEncoder;
+
+	@Autowired
+	private loginRepository loginrepository;
 
 	@Override
 	public List<users> findAll() {
@@ -37,6 +42,9 @@ public class userServiceImpl implements userService {
 	public void addUser(users u) {
 		if (u.getLogin() == null || u.getLogin().getPassword() == null) {
 			throw new IllegalArgumentException("Login details are required");
+		}
+		if (loginrepository.existsByUserName(u.getLogin().getUserName())) {
+			throw new DataIntegrityViolationException("Username already taken");
 		}
 		u.getLogin().setPassword(passwordEncoder.encode(u.getLogin().getPassword()));
 		u.getLogin().setRole("user");

@@ -1,5 +1,7 @@
 package com.demo.TheFitClub.Controller;
 
+import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import java.util.List;
 import java.util.Optional;
 
@@ -58,6 +60,7 @@ public class dietController {
 	}
 
 	// TRAINER CAN FETCH DIET BY USER
+	@PreAuthorize("@guard.canViewUser(#user_id)")
 	@GetMapping("/getDiet/{user_id}")
 	public ResponseEntity<Optional<List<diet>>> getDietByUser(@PathVariable int user_id) {
 		Optional<List<diet>> d = java.util.Optional.empty();
@@ -75,20 +78,23 @@ public class dietController {
 	}
 
 	// TRAINER CAN ADD DIET TO CLIENT
+	@PreAuthorize("@guard.isTrainerOfUser(#user_id)")
 	@PostMapping("/addDiet/{user_id}")
-	public ResponseEntity<String> addDiet(@PathVariable("user_id") int user_id, @RequestBody diet d) {
+	public ResponseEntity<String> addDiet(@PathVariable("user_id") int user_id, @Valid @RequestBody diet d) {
 		Optional<users> u = userservice.getByUserId(user_id);
 
 		if (u.isEmpty()) {
 			return ResponseEntity.notFound().build();
 		} else
 
-			dietservice.addDiet(d);
+			d.setUser_id(user_id);
+		dietservice.addDiet(d);
 		return ResponseEntity.ok("Added Successfully");
 
 	}
 
 	// DELETE DIET OF USER BY TRAINER
+	@PreAuthorize("@guard.isTrainerOfDiet(#diet_id)")
 	@DeleteMapping("/deleteDiet/{diet_id}")
 	public ResponseEntity<String> deleteDiet(@PathVariable int diet_id) {
 		dietservice.deleteByDid(diet_id);

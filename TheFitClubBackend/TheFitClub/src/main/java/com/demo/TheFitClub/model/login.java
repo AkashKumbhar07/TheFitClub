@@ -1,5 +1,8 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,8 +16,11 @@ public class login {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int login_id;
+	@NotBlank
+	@Column(unique = true)
 	private String userName;
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	@Size(min = 6, max = 100)
 	private String password;
 	private String role;
 	public login() {

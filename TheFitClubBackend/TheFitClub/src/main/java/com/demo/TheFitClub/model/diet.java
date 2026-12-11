@@ -1,5 +1,8 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -11,11 +14,17 @@ public class diet {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int diet_id;
+	@Positive
 	private float quantity;
+	@NotBlank
 	private String nutri_name;
+	@PositiveOrZero
 	private float calories;
+	@PositiveOrZero
 	private float fat;
+	@PositiveOrZero
 	private float protein;
+	@PositiveOrZero
 	private float carbohydrates;
 	private int phase;
 	private int meal; 

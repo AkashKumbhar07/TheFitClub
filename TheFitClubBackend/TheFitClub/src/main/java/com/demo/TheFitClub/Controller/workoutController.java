@@ -1,5 +1,7 @@
 package com.demo.TheFitClub.Controller;
 
+import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import java.util.List;
 import java.util.Optional;
 
@@ -55,6 +57,7 @@ public class workoutController {
 			return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
 	}
 
+	@PreAuthorize("@guard.canViewUser(#user_id)")
 	@GetMapping("/getWorkoutById/{user_id}")
 	public ResponseEntity<Optional<List<workout>>> getWorkoutById(@PathVariable int user_id) {
 		Optional<List<workout>> w = java.util.Optional.empty();
@@ -72,6 +75,7 @@ public class workoutController {
 	}
 
 	// GET WORKOUT BY WORKOUT ID
+	@PreAuthorize("@guard.isTrainerOfWorkout(#workout_id)")
 	@GetMapping("/getWorkoutByWid/{workout_id}")
 	public ResponseEntity<Optional<List<workout>>> getWorkoutByWid(@PathVariable int workout_id) {
 		Optional<List<workout>> w = java.util.Optional.empty();
@@ -89,8 +93,9 @@ public class workoutController {
 	}
 
 	// TRAINER CAN ADD WORKOUT TO PERTICULAR USER
+	@PreAuthorize("@guard.isTrainerOfUser(#w.user_id)")
 	@PostMapping("/addWorkout")
-	public ResponseEntity<String> addWorkout(@RequestBody workout w) {
+	public ResponseEntity<String> addWorkout(@Valid @RequestBody workout w) {
 
 		workoutservice.addWorkout(w);
 		return ResponseEntity.ok("Added Successfully");
@@ -98,6 +103,7 @@ public class workoutController {
 	}
 
 	// UPDATE WORKOUT OF USER BY TRAINER
+	@PreAuthorize("@guard.isTrainerOfWorkout(#workout_id)")
 	@PutMapping("/updateWorkout/{workout_id}")
 	public ResponseEntity<String> updateWorkout(@PathVariable("workout_id") int workout_id, @RequestBody workout w) {
 		Optional<workout> ur = workoutservice.getById(workout_id);
@@ -111,6 +117,7 @@ public class workoutController {
 	}
 
 	// DELETE WORKOUT OF USER BY TRAINER
+	@PreAuthorize("@guard.isTrainerOfWorkout(#workout_id)")
 	@DeleteMapping("/deleteWorkout/{workout_id}")
 	public ResponseEntity<String> deleteProduct(@PathVariable int workout_id) {
 		workoutservice.deleteByWid(workout_id);

@@ -1,5 +1,6 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.validation.constraints.PositiveOrZero;
 import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
@@ -12,10 +13,15 @@ public class measurements {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)	
 	private int mesurement_id;
+	@PositiveOrZero
 	private float chest;
+	@PositiveOrZero
 	private float arm;
+	@PositiveOrZero
 	private float waist;
+	@PositiveOrZero
 	private float  thigh;
+	@PositiveOrZero
 	private float calf;
 	private LocalDate mdate=LocalDate.now();
 	private int user_id;

@@ -1,5 +1,7 @@
 package com.demo.TheFitClub.Controller;
 
+import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -51,6 +53,7 @@ public class trainerController {
 	
 
 	// USERS DETAILS BY ID
+	@PreAuthorize("@guard.isSelfLogin(#trainer_id)")
 	@GetMapping("/getTrainer/{trainer_id}")
 	public ResponseEntity<Optional<trainer>> getTrainer(@PathVariable int trainer_id) {
 		Optional<trainer> t = trainerservice.getById(trainer_id);
@@ -64,13 +67,14 @@ public class trainerController {
 
 	// TRAINER REGISTRATION
 	@PostMapping("/addTrainer")
-	public ResponseEntity<String> createTrainer(@RequestBody trainer t) {
+	public ResponseEntity<String> createTrainer(@Valid @RequestBody trainer t) {
 		trainerservice.addTrainer(t);
 		return ResponseEntity.ok("Added Successfully");
 
 	}
 
 	// TRAINER PROFILE UPDATE
+	@PreAuthorize("@guard.isSelfTrainer(#trainer_id)")
 	@PutMapping("/updateProfile/{trainer_id}")
 	public ResponseEntity<?> uploadCertificateImage(@PathVariable int trainer_id,
 			@RequestParam("profile_pic") MultipartFile profile_pic, @RequestParam("name") String name,
@@ -112,6 +116,7 @@ public class trainerController {
 	
 
 	// GET USERS BY TRAINER .... ADMIN CAN FETCH USERS BY TRAINER
+	@PreAuthorize("@guard.isSelfTrainer(#trainer_id)")
 	@GetMapping("/getUsersByTrainer/{trainer_id}")
 	public ResponseEntity<Optional<List<users>>> getUsersByTrainer(@PathVariable int trainer_id) {
 		Optional<List<users>> w = java.util.Optional.empty();
@@ -129,6 +134,7 @@ public class trainerController {
 	}
 
 	// METHOD TO ADD THE CERTIFICATE FOR TRAINER
+	@PreAuthorize("@guard.isSelfTrainer(#trainer_id)")
 	@PostMapping("/certificate")
 	public ResponseEntity<?> addCertificate(@RequestParam("name") String name,
 			@RequestParam("certificate_img") MultipartFile certificate_img,
@@ -152,6 +158,7 @@ public class trainerController {
 	}
 
 	// GET CERTIFICATE BY TRAINER ID
+	@PreAuthorize("@guard.isSelfTrainer(#trainer_id)")
 	@GetMapping("/certificates/{trainer_id}")
 	public ResponseEntity<List<certificates>> getCertificatesByTrainerId(@PathVariable int trainer_id) {
 		List<certificates> certificatesList = certificatesrepository.findByTrainerId(trainer_id);

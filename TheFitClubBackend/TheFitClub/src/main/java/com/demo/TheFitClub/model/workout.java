@@ -1,5 +1,8 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -11,11 +14,17 @@ public class workout {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int workout_id;
+	@Positive
 	private int sets;
+	@Positive
 	private int repetations;
+	@PositiveOrZero
 	private int rest;
+	@PositiveOrZero
 	private int phase;
+	@Positive
 	private int user_id;
+	@NotBlank
 	private String exercise_name;
 
 //	@ManyToOne(cascade=CascadeType.ALL)

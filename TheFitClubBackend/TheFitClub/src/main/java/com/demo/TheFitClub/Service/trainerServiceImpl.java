@@ -6,10 +6,12 @@ import java.util.Optional;
 import jakarta.persistence.EntityNotFoundException;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.demo.TheFitClub.Repository.trainerRepository;
+import com.demo.TheFitClub.Repository.loginRepository;
 import com.demo.TheFitClub.model.trainer;
 
 @Service
@@ -20,6 +22,9 @@ public class trainerServiceImpl implements trainerService{
 
 	@Autowired
 	private PasswordEncoder passwordEncoder;
+
+	@Autowired
+	private loginRepository loginrepository;
 
 	@Override
 	public List<trainer> findAll() {
@@ -36,6 +41,9 @@ public class trainerServiceImpl implements trainerService{
 	public void addTrainer(trainer t) {
 		if (t.getLogin() == null || t.getLogin().getPassword() == null) {
 			throw new IllegalArgumentException("Login details are required");
+		}
+		if (loginrepository.existsByUserName(t.getLogin().getUserName())) {
+			throw new DataIntegrityViolationException("Username already taken");
 		}
 		t.getLogin().setPassword(passwordEncoder.encode(t.getLogin().getPassword()));
 		t.getLogin().setRole("trainer");

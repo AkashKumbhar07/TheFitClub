@@ -1,5 +1,8 @@
 package com.demo.TheFitClub.model;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.Arrays;
 
@@ -17,10 +20,12 @@ public class trainer {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int trainer_id;
+	@NotBlank
 	private String name;
 	private byte[] profile_pic;
 	private LocalDate DOB;
 	private String gender;
+	@Email
 	private String email;
 	private String phoneNo;
 	private String city;
@@ -32,6 +37,7 @@ public class trainer {
 	
 	@OneToOne(cascade=CascadeType.ALL)
 	@JoinColumn(name="login_id")
+	@Valid
 	private login login;
 
 	public trainer() {

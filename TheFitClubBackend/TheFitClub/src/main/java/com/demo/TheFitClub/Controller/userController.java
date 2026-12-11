@@ -1,5 +1,7 @@
 package com.demo.TheFitClub.Controller;
 
+import jakarta.validation.Valid;
+import org.springframework.security.access.prepost.PreAuthorize;
 import java.util.List;
 import java.util.Optional;
 
@@ -36,6 +38,7 @@ public class userController {
 	}
 
 	// USERS DETAILS BY ID
+	@PreAuthorize("@guard.isSelfLogin(#login_id)")
 	@GetMapping("/getUser/{login_id}")
 	public ResponseEntity<Optional<users>> getUser(@PathVariable int login_id) {
 		Optional<users> u = userservice.getById(login_id);
@@ -49,11 +52,12 @@ public class userController {
 
 	// USER REGISTRATION
 	@PostMapping("/addUser")
-	public ResponseEntity<?> createUser(@RequestBody users u) {
+	public ResponseEntity<?> createUser(@Valid @RequestBody users u) {
 		userservice.addUser(u);
 		return ResponseEntity.ok("Added Successfully");
 	}
 
+	@PreAuthorize("@guard.isSelfLogin(#user_id)")
 	@PutMapping("/updateUser/{user_id}/{trainer_id}")
 	public ResponseEntity<String> updateUserTrainerId(@PathVariable("user_id") int user_id,
 			@PathVariable("trainer_id") int trainer_id) {
@@ -66,6 +70,7 @@ public class userController {
 	}
 
 	// TRAINER WILL GET USERS MESUREMENTS FOR ASSESSMENT.
+	@PreAuthorize("@guard.canViewUser(#user_id)")
 	@GetMapping("/getUserMeasurements/{user_id}")
 	public ResponseEntity<Optional<List<measurements>>> getUserMeasurements(@PathVariable int user_id) {
 		Optional<List<measurements>> m = java.util.Optional.empty();
@@ -83,8 +88,9 @@ public class userController {
 	}
 
 	// USER WILL UPDATE HIS MEASUREMENTS
+	@PreAuthorize("@guard.isSelfUser(#user_id)")
 	@PutMapping("/updateMeasurement/{user_id}")
-	public ResponseEntity<String> updateMeasurement(@PathVariable("user_id") int user_id, @RequestBody measurements m) {
+	public ResponseEntity<String> updateMeasurement(@PathVariable("user_id") int user_id, @Valid @RequestBody measurements m) {
 		Optional<users> ur = userservice.getByUserId(user_id);
 
 		if (ur.isEmpty()) {

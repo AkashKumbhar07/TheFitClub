@@ -11,4 +11,6 @@ import com.demo.TheFitClub.model.login;
 public interface loginRepository extends JpaRepository<login, Integer>{
 
 	Optional<login> findByUserName(String userName);
+
+	boolean existsByUserName(String userName);
 }
